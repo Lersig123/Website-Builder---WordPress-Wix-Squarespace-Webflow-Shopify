@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Website Builder VA Master Dashboard — WordPress, Wix, Squarespace, Webflow, Shopify</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:#121a35; --panel2:#1a2347; --ink:#e9ecff; --mute:#9aa3c7;
+  --accent:#7c5cff; --accent2:#22d3ee; --good:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --wp:#21759b; --wix:#fbbd71; --sq:#000000; --wf:#4353ff; --sh:#95bf47;
+  --line:rgba(255,255,255,.08); --card:#141c3a; --soft:rgba(124,92,255,.12);
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#070b1a,#0b1020 40%,#0a0f24);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+.container{max-width:1280px;margin:0 auto;padding:24px}
+header.hero{padding:48px 24px 24px;text-align:center;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:-50%;background:radial-gradient(60% 60% at 50% 30%,rgba(124,92,255,.25),transparent 60%),radial-gradient(40% 40% at 80% 70%,rgba(34,211,238,.18),transparent 60%);z-index:0}
+header.hero > *{position:relative;z-index:1}
+.eyebrow{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:clamp(28px,4.4vw,52px);margin:14px 0 8px;line-height:1.1;letter-spacing:-.02em}
+h1 .gradient{background:linear-gradient(90deg,#a78bfa,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.subtitle{color:var(--mute);max-width:780px;margin:0 auto;font-size:17px}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}
+.hero-stats .pill{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;color:var(--ink)}
+.hero-stats .pill b{color:var(--accent2)}
+
+/* Top nav */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(8,12,28,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;flex-wrap:wrap;gap:8px}
+.topnav .brand{font-weight:700;letter-spacing:.02em}
+.topnav .links{display:flex;flex-wrap:wrap;gap:4px}
+.topnav .links button{background:transparent;border:1px solid transparent;color:var(--mute);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.topnav .links button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.topnav .links button.active{color:var(--ink);background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.35)}
+.progress-mini{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.progress-mini .bar{width:120px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.progress-mini .bar i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#22d3ee);width:0%}
+
+/* Sections */
+section{padding:40px 24px;border-top:1px solid var(--line)}
+section h2{font-size:clamp(22px,2.6vw,32px);margin:0 0 6px;letter-spacing:-.01em}
+section .sub{color:var(--mute);margin-bottom:24px;max-width:780px}
+.grid{display:grid;gap:18px}
+.grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.cols-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid.cols-5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+.card{background:linear-gradient(180deg,var(--card),#101735);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);position:relative}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{color:var(--mute);margin:0 0 10px;font-size:14px}
+
+/* Platform color chips */
+.platform-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+.platform-chip .dot{width:8px;height:8px;border-radius:99px}
+.chip-wp{background:rgba(33,117,155,.15);color:#7ec5e4}.chip-wp .dot{background:#21759b}
+.chip-wix{background:rgba(251,189,113,.15);color:#fbbd71}.chip-wix .dot{background:#fbbd71}
+.chip-sq{background:rgba(255,255,255,.08);color:#fff}.chip-sq .dot{background:#fff}
+.chip-wf{background:rgba(67,83,255,.15);color:#a3b0ff}.chip-wf .dot{background:#4353ff}
+.chip-sh{background:rgba(149,191,71,.15);color:#bfe07a}.chip-sh .dot{background:#95bf47}
+
+/* Lesson card */
+.lesson-card{position:relative;overflow:hidden}
+.lesson-card .num{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.lesson-card .status{position:absolute;top:14px;right:14px;font-size:11px;padding:4px 8px;border-radius:99px;border:1px solid var(--line)}
+.lesson-card.locked{opacity:.55}
+.lesson-card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lesson-card button.cta{margin-top:12px;background:linear-gradient(90deg,#7c5cff,#22d3ee);color:#0a0f24;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+.lesson-card button.cta:disabled{cursor:not-allowed;filter:grayscale(.6)}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,4,12,.75);backdrop-filter:blur(8px);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 16px}
+.modal-backdrop.open{display:flex}
+.modal{background:#0e1430;border:1px solid var(--line);border-radius:18px;max-width:980px;width:100%;box-shadow:0 20px 80px rgba(0,0,0,.5);overflow:hidden}
+.modal header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#13193e,#0e1430)}
+.modal header h3{margin:0;font-size:18px}
+.modal header button{background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 10px;cursor:pointer}
+.modal .body{padding:22px}
+.modal .body h4{margin:18px 0 6px}
+.modal .body p, .modal .body li{color:#cfd5f5}
+
+/* Tabs inside modal */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}
+.tabs button{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px}
+.tabs button.active{background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.4)}
+.tabpane{display:none}
+.tabpane.active{display:block}
+
+/* Mock screenshot wrapper */
+.mock{background:linear-gradient(180deg,#0a0f24,#0e1430);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;overflow:auto}
+.mock-label{font-size:11px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.mock svg{display:block;max-width:100%;height:auto;border-radius:8px}
+
+/* Steps list */
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 44px;margin:6px 0;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px}
+ol.steps li::before{content:counter(s);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:99px;background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#0a0f24;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px}
+
+/* Quiz */
+.quiz{background:rgba(34,211,238,.06);border:1px dashed rgba(34,211,238,.35);border-radius:12px;padding:14px;margin-top:14px}
+.quiz h5{margin:0 0 8px;color:#a5f3fc}
+.quiz .q{margin:10px 0 4px;font-weight:600}
+.quiz .opts{display:grid;gap:6px;margin:4px 0 8px}
+.quiz .opts label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:rgba(255,255,255,.02)}
+.quiz .opts label:hover{background:rgba(255,255,255,.05)}
+.quiz .opts label.correct{border-color:#22c55e;background:rgba(34,197,94,.1)}
+.quiz .opts label.wrong{border-color:#ef4444;background:rgba(239,68,68,.1)}
+.quiz .submit{margin-top:8px;background:#22d3ee;color:#0a0f24;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+.quiz .feedback{margin-top:10px;font-size:14px}
+.lock-banner{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fecaca;font-size:14px}
+
+/* Comparison table */
+table.compare{width:100%;border-collapse:collapse;font-size:14px}
+table.compare th, table.compare td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.compare th{background:rgba(124,92,255,.08);color:#cdbfff;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+table.compare td.score{font-weight:700}
+.score.s1{color:#ef4444}.score.s2{color:#f59e0b}.score.s3{color:#facc15}.score.s4{color:#a3e635}.score.s5{color:#22c55e}
+
+/* Checklist */
+ul.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.checklist li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);cursor:pointer}
+ul.checklist li.done{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.3)}
+ul.checklist li .box{width:18px;height:18px;border-radius:5px;border:1px solid var(--mute);flex:0 0 18px;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px}
+ul.checklist li.done .box{background:#22c55e;border-color:#22c55e;color:#0a0f24}
+
+/* Flashcards */
+.flashcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:.6s}
+.flip.flipped .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);backface-visibility:hidden}
+.flip .front{background:linear-gradient(135deg,#1a2347,#121a35)}
+.flip .back{background:linear-gradient(135deg,#3b2566,#16224a);transform:rotateY(180deg)}
+
+/* Badges */
+.badges{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.badge{padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#141c3a,#0e1430);text-align:center;position:relative;overflow:hidden}
+.badge.earned{background:linear-gradient(180deg,rgba(124,92,255,.18),rgba(34,211,238,.08));border-color:rgba(124,92,255,.5)}
+.badge .icon{font-size:34px;margin-bottom:6px;filter:grayscale(1);opacity:.5}
+.badge.earned .icon{filter:none;opacity:1}
+.badge h4{margin:0;font-size:14px}
+.badge p{margin:4px 0 0;color:var(--mute);font-size:12px}
+
+/* Troubleshooting flow */
+.flow-step{border-left:3px solid var(--accent);padding:10px 14px;margin:8px 0;background:rgba(124,92,255,.06);border-radius:0 10px 10px 0}
+.flow-step.q{border-left-color:#22d3ee;background:rgba(34,211,238,.08)}
+.flow-step.fix{border-left-color:#22c55e;background:rgba(34,197,94,.08)}
+.flow-step.alert{border-left-color:#ef4444;background:rgba(239,68,68,.08)}
+
+/* Embed library */
+pre.code{background:#070b1a;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font-size:12.5px;color:#e2e8f0;font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+.copybtn{float:right;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);padding:4px 10px;border-radius:8px;cursor:pointer;font-size:11px}
+
+/* KPI */
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.kpi .item{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.kpi .item .label{color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.kpi .item .val{font-size:24px;font-weight:800;margin-top:4px}
+.kpi .meter{height:6px;background:rgba(255,255,255,.08);border-radius:99px;margin-top:8px;overflow:hidden}
+.kpi .meter i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#22d3ee)}
+
+/* Keyboard shortcuts */
+kbd{background:#0a0f24;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#a3b0ff}
+
+/* Confidence slider */
+.confidence{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);margin-top:14px}
+.confidence input[type=range]{width:100%}
+.confidence .val{font-weight:700;color:var(--accent2)}
+
+/* Templates */
+.template{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.template h5{margin:0 0 8px;font-size:14px;color:#cdbfff}
+
+/* Footer */
+footer{padding:30px 24px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+
+@media (max-width:640px){
+  section{padding:30px 16px}
+  .container{padding:16px}
+  .modal .body{padding:16px}
+  .topnav .links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}
+}
+
+/* Anatomy map */
+.anatomy{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.anatomy .map{background:linear-gradient(180deg,#141c3a,#0e1430);border:1px solid var(--line);border-radius:14px;padding:14px}
+.anatomy .map h4{margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.anatomy .map ul{padding-left:18px;margin:0;color:#cfd5f5;font-size:14px}
+
+/* Cheat sheet */
+.cheat{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(124,92,255,.05);margin-bottom:12px}
+.cheat h4{margin:0 0 6px}
+.cheat .kv{display:grid;grid-template-columns:160px 1fr;gap:6px;font-size:13.5px}
+.cheat .kv b{color:#cdbfff}
+
+/* Scenario */
+.scenario{padding:12px;border:1px dashed rgba(124,92,255,.35);border-radius:10px;background:rgba(124,92,255,.06);margin:10px 0}
+.scenario b{color:#cdbfff}
+
+/* Common mistake */
+.mistake{padding:10px 12px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08);border-radius:0 10px 10px 0;margin:6px 0}
+
+/* Section divider */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);margin:24px 0}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPNAV ============ -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand">🌐 VA Website Builder Academy</div>
+    <div class="links" id="navlinks">
+      <button data-jump="lessons" class="active">Lessons</button>
+      <button data-jump="compare">Compare</button>
+      <button data-jump="anatomy">Anatomy Map</button>
+      <button data-jump="images">Image Optim</button>
+      <button data-jump="embeds">Embeds</button>
+      <button data-jump="checklist">Pre-Publish</button>
+      <button data-jump="backups">Backups</button>
+      <button data-jump="troubleshoot">Troubleshoot</button>
+      <button data-jump="recovery">Recovery</button>
+      <button data-jump="redflags">Red Flags</button>
+      <button data-jump="templates">Templates</button>
+      <button data-jump="maintenance">Maintenance</button>
+      <button data-jump="kpi">KPIs</button>
+      <button data-jump="shortcuts">Shortcuts</button>
+      <button data-jump="flashcards">Flashcards</button>
+      <button data-jump="cheatsheets">Cheat Sheets</button>
+      <button data-jump="badges">Badges</button>
+    </div>
+    <div class="progress-mini">
+      <span id="progressLabel">0 / 12 lessons</span>
+      <div class="bar"><i id="progressBar"></i></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <span class="eyebrow">VA Operating System · 2026 Edition</span>
+  <h1>The <span class="gradient">Website Builder</span> VA Master Dashboard</h1>
+  <p class="subtitle">Learn to upload, edit, maintain, and troubleshoot websites across <b>WordPress, Wix, Squarespace, Webflow,</b> and <b>Shopify</b> like a seasoned pro — even if you've never touched a CMS before. Each platform is a different car — but once you know where the steering wheel, gas, and brakes are, you can drive any of them.</p>
+  <div class="hero-stats">
+    <div class="pill"><b>5</b> platforms covered</div>
+    <div class="pill"><b>12</b> mastery lessons</div>
+    <div class="pill"><b>15</b> troubleshooting flows</div>
+    <div class="pill"><b>30+</b> embed snippets</div>
+    <div class="pill"><b>Lock-step</b> quizzes</div>
+  </div>
+</header>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+  <h2>📚 Mastery Lessons</h2>
+  <p class="sub">Each lesson is a complete walkthrough across all five platforms. You must pass the quiz at the end of each lesson before the next one unlocks — just like a driving school.</p>
+  <div class="grid cols-3" id="lessonGrid"></div>
+</section>
+
+<!-- ============ COMPARISON TABLE ============ -->
+<section id="compare">
+  <h2>⚖️ Side-by-Side Platform Comparison</h2>
+  <p class="sub">A VA's cheat-decision table. Higher score = easier or better for that dimension. Use this to set client expectations or pick the right tool for the job.</p>
+  <div class="card" style="overflow-x:auto">
+    <table class="compare">
+      <thead>
+        <tr><th>Dimension</th><th>WordPress</th><th>Wix</th><th>Squarespace</th><th>Webflow</th><th>Shopify</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Drag-and-drop ease</td><td class="score s3">3 / 5 (with Elementor)</td><td class="score s5">5 / 5</td><td class="score s4">4 / 5</td><td class="score s3">3 / 5 (steep)</td><td class="score s4">4 / 5</td></tr>
+        <tr><td>Design flexibility</td><td class="score s5">5 / 5 (anything)</td><td class="score s3">3 / 5</td><td class="score s3">3 / 5</td><td class="score s5">5 / 5 (pro)</td><td class="score s3">3 / 5</td></tr>
+        <tr><td>Ease for VAs</td><td class="score s3">3 / 5</td><td class="score s5">5 / 5</td><td class="score s5">5 / 5</td><td class="score s2">2 / 5</td><td class="score s4">4 / 5</td></tr>
+        <tr><td>SEO control</td><td class="score s5">5 / 5 (Yoast/RankMath)</td><td class="score s3">3 / 5</td><td class="score s4">4 / 5</td><td class="score s5">5 / 5</td><td class="score s4">4 / 5</td></tr>
+        <tr><td>E-commerce</td><td class="score s4">4 / 5 (WooCommerce)</td><td class="score s3">3 / 5</td><td class="score s3">3 / 5</td><td class="score s3">3 / 5 (Ecom plan)</td><td class="score s5">5 / 5 (king)</td></tr>
+        <tr><td>Monthly cost (typical)</td><td class="score s5">$5–$30 hosting</td><td class="score s3">$17–$45</td><td class="score s3">$16–$49</td><td class="score s2">$18–$49 (or per site)</td><td class="score s2">$39–$399</td></tr>
+        <tr><td>Built-in blog</td><td class="score s5">★ native</td><td class="score s3">good</td><td class="score s5">★ excellent</td><td class="score s4">good (CMS)</td><td class="score s3">basic</td></tr>
+        <tr><td>Backups</td><td class="score s3">Plugin needed</td><td class="score s4">Auto site history</td><td class="score s4">Auto revisions</td><td class="score s5">Auto + manual</td><td class="score s4">Theme history</td></tr>
+        <tr><td>Speed (out of box)</td><td class="score s3">depends on host</td><td class="score s3">3 / 5</td><td class="score s4">4 / 5</td><td class="score s5">5 / 5</td><td class="score s4">4 / 5</td></tr>
+        <tr><td>Best for VA</td><td>Established sites, blogs</td><td>Small biz, fast turnaround</td><td>Creatives, portfolios</td><td>Design-heavy brands</td><td>Online stores</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ ANATOMY MAP ============ -->
+<section id="anatomy">
+  <h2>🧭 Platform Anatomy Map</h2>
+  <p class="sub">Every car has a steering wheel. Every website builder has a Dashboard, an Editor, a Pages list, a Media library, and a Publish button. Here's where to find each across the five platforms.</p>
+  <div class="anatomy">
+    <div class="map">
+      <h4><span class="platform-chip chip-wp"><span class="dot"></span>WordPress</span></h4>
+      <ul>
+        <li><b>Dashboard:</b> <code>/wp-admin</code></li>
+        <li><b>Editor:</b> Pages / Posts → Edit (Gutenberg blocks)</li>
+        <li><b>Pages list:</b> Left sidebar → Pages</li>
+        <li><b>Media:</b> Left sidebar → Media</li>
+        <li><b>Menus:</b> Appearance → Menus</li>
+        <li><b>Theme/Design:</b> Appearance → Customize / Editor</li>
+        <li><b>Plugins:</b> Plugins → Installed</li>
+        <li><b>Publish:</b> Top-right Update / Publish</li>
+        <li><b>SEO:</b> Yoast / Rank Math meta box below editor</li>
+      </ul>
+    </div>
+    <div class="map">
+      <h4><span class="platform-chip chip-wix"><span class="dot"></span>Wix</span></h4>
+      <ul>
+        <li><b>Dashboard:</b> manage.wix.com</li>
+        <li><b>Editor:</b> "Edit Site" → drag-and-drop canvas</li>
+        <li><b>Pages list:</b> Top-left menu → Pages & Menu</li>
+        <li><b>Media:</b> Left sidebar → Media Manager</li>
+        <li><b>Menus:</b> Pages & Menu → Site Menu</li>
+        <li><b>Design:</b> Site Design panel</li>
+        <li><b>Apps:</b> App Market</li>
+        <li><b>Publish:</b> Top-right Publish</li>
+        <li><b>SEO:</b> Page settings → SEO (Basics)</li>
+      </ul>
+    </div>
+    <div class="map">
+      <h4><span class="platform-chip chip-sq"><span class="dot"></span>Squarespace</span></h4>
+      <ul>
+        <li><b>Dashboard:</b> account.squarespace.com</li>
+        <li><b>Editor:</b> Pages → click a page → Edit</li>
+        <li><b>Pages list:</b> Left sidebar → Pages</li>
+        <li><b>Media:</b> Asset Library (Fluid Engine)</li>
+        <li><b>Menus:</b> Pages panel (drag to reorder)</li>
+        <li><b>Design:</b> Design panel (fonts, colors)</li>
+        <li><b>Extensions:</b> Extensions menu</li>
+        <li><b>Publish:</b> Top-left Save</li>
+        <li><b>SEO:</b> Page settings gear → SEO</li>
+      </ul>
+    </div>
+    <div class="map">
+      <h4><span class="platform-chip chip-wf"><span class="dot"></span>Webflow</span></h4>
+      <ul>
+        <li><b>Dashboard:</b> webflow.com/dashboard</li>
+        <li><b>Editor:</b> Designer (Pro) or Editor (content-only)</li>
+        <li><b>Pages list:</b> Pages panel (left)</li>
+        <li><b>Media:</b> Assets panel</li>
+        <li><b>Menus:</b> Navbar component (manual)</li>
+        <li><b>CMS:</b> Collections (CMS panel)</li>
+        <li><b>Style:</b> Style panel (right)</li>
+        <li><b>Publish:</b> Top-right Publish → Staging / Domain</li>
+        <li><b>SEO:</b> Page settings → SEO fields</li>
+      </ul>
+    </div>
+    <div class="map">
+      <h4><span class="platform-chip chip-sh"><span class="dot"></span>Shopify</span></h4>
+      <ul>
+        <li><b>Dashboard:</b> admin.shopify.com</li>
+        <li><b>Editor:</b> Online Store → Themes → Customize</li>
+        <li><b>Pages list:</b> Online Store → Pages</li>
+        <li><b>Media:</b> Content → Files</li>
+        <li><b>Menus:</b> Online Store → Navigation</li>
+        <li><b>Design:</b> Theme customizer (sections)</li>
+        <li><b>Apps:</b> Apps menu</li>
+        <li><b>Publish:</b> Save (top-right) in theme editor</li>
+        <li><b>SEO:</b> Each page → "Search engine listing"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMAGE OPTIMIZATION ============ -->
+<section id="images">
+  <h2>🖼️ Image Optimization Checklist</h2>
+  <p class="sub">Heavy images = slow site = unhappy client. Run this checklist on every image before upload. Click items to mark them done.</p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>The 7-Point Image Pre-Flight</h3>
+      <ul class="checklist" id="imgChecklist">
+        <li data-id="ic1"><div class="box">✓</div><div><b>Resize to actual display width.</b> Hero ~1920px max, content ~1200px, thumbnails ~600px. Never upload a 6000px phone photo.</div></li>
+        <li data-id="ic2"><div class="box">✓</div><div><b>Convert to WebP</b> (or AVIF) when supported. JPEG for photos, PNG only for transparent or sharp graphics.</div></li>
+        <li data-id="ic3"><div class="box">✓</div><div><b>Compress under 200 KB</b> for hero, under 100 KB for content. Use TinyPNG, Squoosh, or built-in compressor.</div></li>
+        <li data-id="ic4"><div class="box">✓</div><div><b>Add descriptive ALT text.</b> "Smiling barista pouring latte art" — not "IMG_1234.jpg". Helps SEO + accessibility.</div></li>
+        <li data-id="ic5"><div class="box">✓</div><div><b>Use lazy loading.</b> WordPress: native attribute. Wix/Sq/Webflow/Shopify: built-in.</div></li>
+        <li data-id="ic6"><div class="box">✓</div><div><b>Lowercase, dashed filenames.</b> <code>blueberry-muffin.jpg</code> beats <code>IMG 1234 (final FINAL).JPG</code>.</div></li>
+        <li data-id="ic7"><div class="box">✓</div><div><b>Match brand color profile</b> sRGB. Avoid CMYK exports — they look muddy on web.</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Quick Format Decision Chart</h3>
+      <table class="compare">
+        <thead><tr><th>If image is...</th><th>Use</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>A photograph</td><td>WebP / JPEG</td><td>Best compression of complex color</td></tr>
+          <tr><td>Logo or icon</td><td>SVG</td><td>Vector, infinitely scalable, tiny size</td></tr>
+          <tr><td>Transparent background</td><td>PNG-24 / WebP</td><td>Preserves alpha channel</td></tr>
+          <tr><td>Animated</td><td>MP4 video / WebP</td><td>10× smaller than GIF</td></tr>
+          <tr><td>Screenshot of text</td><td>PNG</td><td>Crisp edges, no JPEG mush</td></tr>
+        </tbody>
+      </table>
+      <div class="mistake" style="margin-top:14px"><b>Common mistake:</b> Uploading a 12 MB DSLR photo straight from the client's email. The page bloats to 15+ MB and Google penalizes the site.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMBED LIBRARY ============ -->
+<section id="embeds">
+  <h2>📌 Embed Code Library (Copy-Paste Ready)</h2>
+  <p class="sub">Drop these snippets into any "HTML Embed" or "Custom Code" block on any platform. Replace the placeholders, hit save, done.</p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>📅 Calendly Inline Widget</h3>
+      <button class="copybtn" onclick="copyCode(this)">Copy</button>
+      <pre class="code">&lt;!-- Calendly inline widget --&gt;
+&lt;div class="calendly-inline-widget"
+     data-url="https://calendly.com/YOUR-HANDLE/30min"
+     style="min-width:320px;height:700px;"&gt;&lt;/div&gt;
+&lt;script type="text/javascript"
+        src="https://assets.calendly.com/assets/external/widget.js"
+        async&gt;&lt;/script&gt;</pre>
+    </div>
+    <div class="card">
+      <h3>▶️ YouTube Responsive Embed</h3>
+      <button class="copybtn" onclick="copyCode(this)">Copy</button>
+      <pre class="code">&lt;div style="position:relative;padding-top:56.25%"&gt;
+  &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID"
+          style="position:absolute;inset:0;width:100%;height:100%;border:0"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="card">
+      <h3>🗺️ Google Maps Embed</h3>
+      <button class="copybtn" onclick="copyCode(this)">Copy</button>
+      <pre class="code">&lt;iframe
+  src="https://www.google.com/maps/embed?pb=YOUR_EMBED_PB_CODE"
+  width="100%" height="450" style="border:0"
+  allowfullscreen loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"&gt;&lt;/iframe&gt;</pre>
+    </div>
+    <div class="card">
+      <h3>💳 Stripe Buy Button</h3>
+      <button class="copybtn" onclick="copyCode(this)">Copy</button>
+      <pre class="code">&lt;script async
+  src="https://js.stripe.com/v3/buy-button.js"&gt;&lt;/script&gt;
+
+&lt;stripe-buy-button
+  buy-button-id="buy_btn_XXXXXXXXXXXXXXXX"
+  publishable-key="pk_live_XXXXXXXXXXXXXXXX"&gt;
+&lt;/stripe-buy-button&gt;</pre>
+    </div>
+    <div class="card">
+      <h3>📧 Mailchimp Signup Form</h3>
+      <button class="copybtn" onclick="copyCode(this)">Copy</button>
+      <pre class="code">&lt;!-- Replace ACTION_URL with your Mailchimp form action --&gt;
+&lt;form action="ACTION_URL" method="post" target="_blank"&gt;
+  &lt;input type="email" name="EMAIL" placeholder="you@email.com" required/&gt;
+  &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</pre>
+    </div>
+    <div class="card">
+      <h3>💬 Tawk.to Live Chat</h3>
+      <button class="copybtn" onclick="copyCode(this)">Copy</button>
+      <pre class="code">&lt;script&gt;
+var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();
+(function(){
+  var s1=document.createElement("script"),
+      s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/PROPERTY_ID/WIDGET_ID';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+})();
+&lt;/script&gt;</pre>
+    </div>
+    <div class="card">
+      <h3>📊 Google Analytics 4 (gtag)</h3>
+      <button class="copybtn" onclick="copyCode(this)">Copy</button>
+      <pre class="code">&lt;!-- Paste in &lt;head&gt; via Theme settings or GTM --&gt;
+&lt;script async
+  src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"&gt;
+&lt;/script&gt;
+&lt;script&gt;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+&lt;/script&gt;</pre>
+    </div>
+    <div class="card">
+      <h3>📸 Instagram Embed (Single Post)</h3>
+      <button class="copybtn" onclick="copyCode(this)">Copy</button>
+      <pre class="code">&lt;blockquote class="instagram-media"
+  data-instgrm-permalink="https://www.instagram.com/p/POST_ID/"
+  data-instgrm-version="14"&gt;&lt;/blockquote&gt;
+&lt;script async src="//www.instagram.com/embed.js"&gt;&lt;/script&gt;</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRE-PUBLISH CHECKLIST ============ -->
+<section id="checklist">
+  <h2>✅ Pre-Publish Checklist</h2>
+  <p class="sub">Before you click Publish, run this list. Click each item to mark done. Your client will thank you.</p>
+  <div class="card">
+    <ul class="checklist" id="publishChecklist">
+      <li data-id="pp1"><div class="box">✓</div><div><b>Typo sweep</b> — read every word out loud (or use Grammarly).</div></li>
+      <li data-id="pp2"><div class="box">✓</div><div><b>Test every link</b> — internal and external. Use a broken-link checker if 20+ links.</div></li>
+      <li data-id="pp3"><div class="box">✓</div><div><b>Mobile preview</b> — switch to phone view, scroll the entire page. No overlapping text, no horizontal scroll.</div></li>
+      <li data-id="pp4"><div class="box">✓</div><div><b>Tablet preview</b> — quick check at iPad width.</div></li>
+      <li data-id="pp5"><div class="box">✓</div><div><b>SEO title</b> set, ≤60 chars, includes primary keyword.</div></li>
+      <li data-id="pp6"><div class="box">✓</div><div><b>Meta description</b> set, 140–160 chars, has a call to action.</div></li>
+      <li data-id="pp7"><div class="box">✓</div><div><b>Page slug/URL</b> short, lowercase, dashes only.</div></li>
+      <li data-id="pp8"><div class="box">✓</div><div><b>Featured image / OG image</b> 1200×630, looks good on Facebook preview.</div></li>
+      <li data-id="pp9"><div class="box">✓</div><div><b>All images</b> have alt text and are compressed.</div></li>
+      <li data-id="pp10"><div class="box">✓</div><div><b>Forms tested</b> — submitted a test entry, confirmed it landed in client inbox/CRM.</div></li>
+      <li data-id="pp11"><div class="box">✓</div><div><b>Tracking pixels</b> firing — GA4 real-time check, Meta Pixel Helper green.</div></li>
+      <li data-id="pp12"><div class="box">✓</div><div><b>Favicon</b> visible on tab.</div></li>
+      <li data-id="pp13"><div class="box">✓</div><div><b>SSL padlock</b> showing on every page.</div></li>
+      <li data-id="pp14"><div class="box">✓</div><div><b>404 page</b> exists and is on-brand.</div></li>
+      <li data-id="pp15"><div class="box">✓</div><div><b>Backup taken</b> in the last 24 hours (in case of rollback).</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ BACKUPS ============ -->
+<section id="backups">
+  <h2>💾 Backup & Version Restore SOPs</h2>
+  <p class="sub">Never publish without knowing how to roll back. Here's the restore path for each platform.</p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="platform-chip chip-wp"><span class="dot"></span>WordPress</span></h3>
+      <p><b>Plugin route (recommended):</b> Install UpdraftPlus or Solid Backups. Schedule daily to Google Drive/Dropbox. Restore = Settings → UpdraftPlus → Existing Backups → Restore.</p>
+      <p><b>Built-in route:</b> Each post/page has Revisions in the right sidebar. Click "Revisions" → compare → restore.</p>
+      <p><b>Host route:</b> Most managed hosts (Kinsta, WPEngine, SiteGround) have one-click daily backups in their dashboard.</p>
+    </div>
+    <div class="card">
+      <h3><span class="platform-chip chip-wix"><span class="dot"></span>Wix</span></h3>
+      <p>Wix auto-saves <b>Site History</b>. Editor → Site → Site History → pick a snapshot → Restore. Snapshots created on every Save and Publish for up to 30 days.</p>
+      <p>For e-commerce orders: handled separately in Wix Stores → Orders.</p>
+    </div>
+    <div class="card">
+      <h3><span class="platform-chip chip-sq"><span class="dot"></span>Squarespace</span></h3>
+      <p>Page-level: Each page has a <b>Page History</b> with 30 days of versions. Pages → ⚙ → Page History → Restore.</p>
+      <p>No full-site rollback — Squarespace stresses careful editing. Duplicate the page before big changes.</p>
+    </div>
+    <div class="card">
+      <h3><span class="platform-chip chip-wf"><span class="dot"></span>Webflow</span></h3>
+      <p>Top-right "Backups" icon → see every published + manual backup. Click any backup → Restore. Manual backup before any large change is best practice.</p>
+      <p>CMS items have individual version history.</p>
+    </div>
+    <div class="card">
+      <h3><span class="platform-chip chip-sh"><span class="dot"></span>Shopify</span></h3>
+      <p>Theme: Online Store → Themes → ⋯ on a theme → "Older versions" or "Duplicate" before edits. Saved theme versions persist.</p>
+      <p>Content (products, blog posts): no automatic rollback — export CSV regularly as a manual backup.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TROUBLESHOOTING ============ -->
+<section id="troubleshoot">
+  <h2>🩺 Troubleshooting Flowchart — Top 15 Website Problems</h2>
+  <p class="sub">The site looks broken. Don't panic. Walk down the flow that matches the symptom. Each fix lists the steps for all five platforms when relevant.</p>
+  <div class="grid cols-2" id="troubleshootGrid"></div>
+</section>
+
+<!-- ============ RECOVERY ============ -->
+<section id="recovery">
+  <h2>🛟 Mistake Recovery Playbook</h2>
+  <p class="sub">Everyone breaks things sometimes. The difference between a junior VA and a pro is the recovery speed.</p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>🚨 "I published the wrong version!"</h3>
+      <p><b>WP:</b> Page → Revisions → restore previous version → Update.</p>
+      <p><b>Wix:</b> Editor → Site History → pick prior snapshot → Restore.</p>
+      <p><b>Squarespace:</b> Pages → ⚙ → Page History → restore.</p>
+      <p><b>Webflow:</b> Backups icon → restore last good version → Republish.</p>
+      <p><b>Shopify:</b> Theme → ⋯ → Older versions → publish previous.</p>
+    </div>
+    <div class="card">
+      <h3>🗑️ "I deleted a page!"</h3>
+      <p><b>WP:</b> Pages → Trash → Restore. (Trash empties after 30 days.)</p>
+      <p><b>Wix:</b> Site History → restore snapshot before deletion.</p>
+      <p><b>Squarespace:</b> Pages → "Not Linked" or recreate from Page History.</p>
+      <p><b>Webflow:</b> Backups → restore. Manually deleted CMS items: contact support within days.</p>
+      <p><b>Shopify:</b> Online Store → Pages → "Filter by visibility" rarely helps; restore from a CSV export or theme version.</p>
+    </div>
+    <div class="card">
+      <h3>🪜 "I broke the menu!"</h3>
+      <p><b>WP:</b> Appearance → Menus → recreate from theme location. If using Block themes, restore the Header template part.</p>
+      <p><b>Wix:</b> Pages & Menu → Site Menu → drag pages back in order.</p>
+      <p><b>Squarespace:</b> Pages panel → drag pages back into Main Navigation group.</p>
+      <p><b>Webflow:</b> Navbar component → check Z-index, display, and overlay state. Restore from backup if structure is gone.</p>
+      <p><b>Shopify:</b> Online Store → Navigation → rebuild from Main menu.</p>
+    </div>
+    <div class="card">
+      <h3>🎨 "The whole site looks broken!"</h3>
+      <p>1. <b>Hard refresh</b> (Ctrl+F5 / Cmd+Shift+R) — could be your cached view.</p>
+      <p>2. <b>Try incognito</b> — confirm it's not a logged-in editor preview.</p>
+      <p>3. <b>Check different browser/device</b>.</p>
+      <p>4. <b>Roll back</b> to last backup before bigger fixes.</p>
+      <p>5. <b>Disable last plugin/app</b> installed (WP/Shopify especially).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RED FLAGS ============ -->
+<section id="redflags">
+  <h2>🚩 Red Flags — Stop & Escalate</h2>
+  <p class="sub">If you see any of these, do not "try a fix" — message your client/PM immediately with what you observed.</p>
+  <div class="grid cols-3">
+    <div class="card"><h3>🔒 Expired SSL</h3><p>Browser shows "Not Secure" or full red warning. Visitors will bounce. Confirm domain DNS + check hosting/SSL panel.</p></div>
+    <div class="card"><h3>🦠 Hacked content</h3><p>Spammy posts, weird redirects, foreign-language pages you didn't create. Disconnect, change all passwords, contact host.</p></div>
+    <div class="card"><h3>📉 Sudden traffic drop</h3><p>50%+ drop overnight in Analytics. Check Search Console for manual actions or indexing issues.</p></div>
+    <div class="card"><h3>💳 Payment failures</h3><p>Stripe/Shopify Payments returning errors. Don't touch — escalate to the client and the platform's support.</p></div>
+    <div class="card"><h3>🛑 Site won't load</h3><p>5xx errors, "Establishing database connection". Probably host-side. Contact hosting support with timestamps.</p></div>
+    <div class="card"><h3>📧 Domain expiring</h3><p>Less than 30 days to expiry. Alert the client today — losing a domain can destroy a brand.</p></div>
+    <div class="card"><h3>🐌 Page speed &gt; 6s</h3><p>Especially after a recent upload. Likely a giant image or new plugin. Roll back and investigate.</p></div>
+    <div class="card"><h3>📬 Forms not delivering</h3><p>Test once a week. If silent, leads are being lost — high-stakes; alert client same day.</p></div>
+    <div class="card"><h3>⚠️ Google Safe Browsing warning</h3><p>"Deceptive site ahead" — site flagged for phishing/malware. Immediate escalation.</p></div>
+  </div>
+</section>
+
+<!-- ============ TEMPLATES ============ -->
+<section id="templates">
+  <h2>💬 Client Status Update Templates</h2>
+  <p class="sub">Copy, tweak the brackets, send. Professional, warm, decisive.</p>
+
+  <div class="template">
+    <h5>✉️ "Changes are live"</h5>
+    <p>Hi [Client], the updates we discussed are now live on [page URL] 🎉 — I checked it on desktop and mobile, both forms are sending, and the SEO meta has been refreshed. Let me know if you'd like me to tweak anything else.</p>
+    <button class="copybtn" onclick="copyTemplate(this)">Copy</button>
+  </div>
+
+  <div class="template">
+    <h5>👀 "I noticed X — recommending we fix"</h5>
+    <p>Hi [Client], while doing the maintenance pass today I noticed [issue, e.g. the contact form is not sending emails / the homepage hero is loading slowly because the image is 8MB]. I'd recommend [proposed fix] — it should take roughly [time estimate]. Want me to go ahead, or would you like to discuss first?</p>
+    <button class="copybtn" onclick="copyTemplate(this)">Copy</button>
+  </div>
+
+  <div class="template">
+    <h5>🛠️ "Bug acknowledged"</h5>
+    <p>Hi [Client], thanks for flagging this. I can reproduce the issue on [page]. I'm investigating now and will have an update for you within [X hours]. In the meantime [temporary workaround or "the site is still fully usable"].</p>
+    <button class="copybtn" onclick="copyTemplate(this)">Copy</button>
+  </div>
+
+  <div class="template">
+    <h5>📅 "Weekly maintenance report"</h5>
+    <p>Hi [Client], here's the weekly site check: ✅ Plugins/apps updated, ✅ Backups verified, ✅ Forms tested, ✅ All links working, ✅ Page speed stable at [X]s. Nothing urgent — your site is healthy. Have a great week!</p>
+    <button class="copybtn" onclick="copyTemplate(this)">Copy</button>
+  </div>
+
+  <div class="template">
+    <h5>🚨 "Site is down — escalation"</h5>
+    <p>Hi [Client], the site is currently unreachable (started ~[time]). I've already opened a ticket with [host/platform] and I'm monitoring. I'll send an update every 30 minutes until it's resolved. I do not believe this is data-loss territory — backup is recent.</p>
+    <button class="copybtn" onclick="copyTemplate(this)">Copy</button>
+  </div>
+
+  <div class="template">
+    <h5>🤝 "Awaiting your assets"</h5>
+    <p>Hi [Client], to finish the [page name] update I still need: [list — e.g. 3 product photos at 1200px wide, the new bio paragraph, the headshot]. As soon as those land, I'll have it live within [X hours]. No rush — just want to keep momentum.</p>
+    <button class="copybtn" onclick="copyTemplate(this)">Copy</button>
+  </div>
+</section>
+
+<!-- ============ MAINTENANCE ============ -->
+<section id="maintenance">
+  <h2>🗓️ Maintenance Schedule</h2>
+  <p class="sub">A site that runs without surprises is a site you've quietly cared for. Run these on rhythm.</p>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>Daily (5 min)</h3>
+      <ul>
+        <li>Check the homepage loads.</li>
+        <li>Glance at orders / form submissions queue.</li>
+        <li>Spot-check uptime alerts (UptimeRobot, BetterStack).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Weekly (30 min)</h3>
+      <ul>
+        <li>Apply plugin / app / theme updates (on staging first if possible).</li>
+        <li>Submit a real test through every form.</li>
+        <li>Scan a broken-link report.</li>
+        <li>Quick page-speed pass (PageSpeed Insights on 3 key pages).</li>
+        <li>Verify backups completed.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Monthly (1–2 hr)</h3>
+      <ul>
+        <li>Full backup download stored off-platform.</li>
+        <li>Review Google Search Console for crawl errors.</li>
+        <li>Update copyright year, team bios, hours.</li>
+        <li>Audit users — remove old staff/contractors.</li>
+        <li>Check SSL + domain expiry dates.</li>
+        <li>Send the monthly report to the client.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KPI ============ -->
+<section id="kpi">
+  <h2>📈 KPI Tracker</h2>
+  <p class="sub">Sample dashboard — replicate this in a spreadsheet or Notion page for each client. Update weekly.</p>
+  <div class="kpi">
+    <div class="item"><div class="label">Uptime (30 day)</div><div class="val">99.94%</div><div class="meter"><i style="width:99%"></i></div></div>
+    <div class="item"><div class="label">Mobile PageSpeed</div><div class="val">82</div><div class="meter"><i style="width:82%"></i></div></div>
+    <div class="item"><div class="label">Desktop PageSpeed</div><div class="val">94</div><div class="meter"><i style="width:94%"></i></div></div>
+    <div class="item"><div class="label">Broken links</div><div class="val">0</div><div class="meter"><i style="width:100%"></i></div></div>
+    <div class="item"><div class="label">Forms tested OK</div><div class="val">5 / 5</div><div class="meter"><i style="width:100%"></i></div></div>
+    <div class="item"><div class="label">Backup freshness</div><div class="val">2 hr ago</div><div class="meter"><i style="width:97%"></i></div></div>
+    <div class="item"><div class="label">Plugins outdated</div><div class="val">1</div><div class="meter"><i style="width:90%;background:linear-gradient(90deg,#f59e0b,#22d3ee)"></i></div></div>
+    <div class="item"><div class="label">SSL days remaining</div><div class="val">71</div><div class="meter"><i style="width:78%"></i></div></div>
+  </div>
+</section>
+
+<!-- ============ SHORTCUTS ============ -->
+<section id="shortcuts">
+  <h2>⌨️ Keyboard Shortcuts (per platform)</h2>
+  <p class="sub">Working faster than the editor's mouse is a real superpower. Memorize the basics for each.</p>
+  <div class="grid cols-2">
+    <div class="card"><h3><span class="platform-chip chip-wp"><span class="dot"></span>WordPress (Gutenberg)</span></h3>
+      <div class="cheat kv">
+        <b>Add block</b><span><kbd>/</kbd> then type</span>
+        <b>Save draft</b><span><kbd>Ctrl</kbd>+<kbd>S</kbd></span>
+        <b>Undo</b><span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>
+        <b>Toggle sidebar</b><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd></span>
+        <b>Distraction free</b><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>\</kbd></span>
+        <b>Insert link</b><span><kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+        <b>Help</b><span><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd></span>
+      </div>
+    </div>
+    <div class="card"><h3><span class="platform-chip chip-wix"><span class="dot"></span>Wix Editor</span></h3>
+      <div class="cheat kv">
+        <b>Save</b><span><kbd>Ctrl</kbd>+<kbd>S</kbd></span>
+        <b>Preview</b><span><kbd>Ctrl</kbd>+<kbd>P</kbd></span>
+        <b>Undo / Redo</b><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></span>
+        <b>Duplicate element</b><span><kbd>Ctrl</kbd>+<kbd>D</kbd></span>
+        <b>Group</b><span><kbd>Ctrl</kbd>+<kbd>G</kbd></span>
+        <b>Snap to gridlines</b><span><kbd>Shift</kbd> drag</span>
+      </div>
+    </div>
+    <div class="card"><h3><span class="platform-chip chip-sq"><span class="dot"></span>Squarespace</span></h3>
+      <div class="cheat kv">
+        <b>Save</b><span>auto-saves; press <kbd>Esc</kbd> to exit</span>
+        <b>Undo</b><span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>
+        <b>Insert link</b><span><kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+        <b>Bold / Italic</b><span><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></span>
+        <b>Mobile preview</b><span>📱 icon top-bar</span>
+      </div>
+    </div>
+    <div class="card"><h3><span class="platform-chip chip-wf"><span class="dot"></span>Webflow Designer</span></h3>
+      <div class="cheat kv">
+        <b>Save backup</b><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>
+        <b>Add element</b><span><kbd>A</kbd></span>
+        <b>Open Navigator</b><span><kbd>Z</kbd></span>
+        <b>Style panel</b><span><kbd>S</kbd></span>
+        <b>Preview</b><span><kbd>Shift</kbd>+<kbd>P</kbd></span>
+        <b>Publish</b><span><kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd></span>
+        <b>Duplicate</b><span><kbd>Ctrl</kbd>+<kbd>D</kbd></span>
+      </div>
+    </div>
+    <div class="card"><h3><span class="platform-chip chip-sh"><span class="dot"></span>Shopify Admin</span></h3>
+      <div class="cheat kv">
+        <b>Search admin</b><span><kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+        <b>Save</b><span><kbd>Ctrl</kbd>+<kbd>S</kbd></span>
+        <b>New product</b><span>P then N in some sections</span>
+        <b>Theme code editor</b><span><kbd>Ctrl</kbd>+<kbd>F</kbd> search files</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section id="flashcards">
+  <h2>🃏 Flashcards — Click to Flip</h2>
+  <p class="sub">Quick recall. Self-test by clicking the card before reading the back.</p>
+  <div class="flashcards" id="flashcardsGrid"></div>
+</section>
+
+<!-- ============ CHEAT SHEETS ============ -->
+<section id="cheatsheets">
+  <h2>📋 Quick Cheat Sheets</h2>
+  <p class="sub">The most-asked "where do I click?" answers, condensed.</p>
+  <div class="grid cols-2">
+    <div class="cheat">
+      <h4>🔐 Safe Login Habits (every platform)</h4>
+      <div class="kv">
+        <b>Never use client's main account</b><span>Always ask for a staff/collaborator invite to your own email.</span>
+        <b>Enable 2FA on your account</b><span>Authenticator app (Authy / 1Password / Google Auth).</span>
+        <b>Use a password manager</b><span>Bitwarden / 1Password / Dashlane.</span>
+        <b>Never store passwords in chat</b><span>Use a secure share (1Password share, Bitwarden Send).</span>
+        <b>Log out from shared computers</b><span>Always. Clear cookies if in doubt.</span>
+        <b>Limit role to what you need</b><span>Editor &gt; Admin when you don't need plugins/billing.</span>
+      </div>
+    </div>
+    <div class="cheat">
+      <h4>📄 Add a New Page (universal flow)</h4>
+      <div class="kv">
+        <b>WordPress</b><span>Pages → Add New → title → blocks → SEO meta → Publish.</span>
+        <b>Wix</b><span>Pages & Menu → + Add Page → choose template → edit → Publish.</span>
+        <b>Squarespace</b><span>Pages → + → Layout Page → edit → save (auto).</span>
+        <b>Webflow</b><span>Pages → + → choose template → design in canvas → SEO → Publish.</span>
+        <b>Shopify</b><span>Online Store → Pages → Add page → content → save.</span>
+      </div>
+    </div>
+    <div class="cheat">
+      <h4>🖼️ Replace an Image (universal flow)</h4>
+      <div class="kv">
+        <b>WordPress</b><span>Click image block → Replace → upload or pick from library.</span>
+        <b>Wix</b><span>Click image → Change Image → upload → reposition.</span>
+        <b>Squarespace</b><span>Click image block → pencil → upload new file.</span>
+        <b>Webflow</b><span>Select image → Settings → Replace image → upload.</span>
+        <b>Shopify</b><span>Theme customize → section → Image picker → upload.</span>
+      </div>
+    </div>
+    <div class="cheat">
+      <h4>🧭 Edit the Main Menu</h4>
+      <div class="kv">
+        <b>WordPress</b><span>Appearance → Menus → drag items → assign location.</span>
+        <b>Wix</b><span>Pages & Menu → Site Menu → drag pages.</span>
+        <b>Squarespace</b><span>Pages panel → drag pages into Main Navigation group.</span>
+        <b>Webflow</b><span>Select Navbar component → edit link blocks one by one.</span>
+        <b>Shopify</b><span>Online Store → Navigation → Main menu → Add item.</span>
+      </div>
+    </div>
+    <div class="cheat">
+      <h4>📝 Add a Blog Post</h4>
+      <div class="kv">
+        <b>WordPress</b><span>Posts → Add New → title, body, category, featured image, SEO → Publish or Schedule.</span>
+        <b>Wix</b><span>Blog → Create New Post → write → Settings tab → SEO → Publish.</span>
+        <b>Squarespace</b><span>Pages → Blog → + → write → SEO panel → Save / Schedule.</span>
+        <b>Webflow</b><span>CMS → Blog Posts collection → + New item → fill fields → Publish.</span>
+        <b>Shopify</b><span>Online Store → Blog posts → Add → write → SEO → Save / Schedule.</span>
+      </div>
+    </div>
+    <div class="cheat">
+      <h4>📤 Publish &amp; Schedule</h4>
+      <div class="kv">
+        <b>WordPress</b><span>Top-right "Immediately" link → set date/time → button changes to Schedule.</span>
+        <b>Wix</b><span>Blog only — post settings → Publish on → date.</span>
+        <b>Squarespace</b><span>Post settings → Status → Scheduled → set date.</span>
+        <b>Webflow</b><span>Site Publish is manual; CMS items can be scheduled via Publish date field.</span>
+        <b>Shopify</b><span>Blog post → Visibility → Set visibility → date/time.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BADGES ============ -->
+<section id="badges">
+  <h2>🏅 Achievement Badges</h2>
+  <p class="sub">Earned automatically as you complete lessons and quizzes. Reset anytime with the button below.</p>
+  <div class="badges" id="badgeGrid"></div>
+  <div style="margin-top:18px;text-align:center"><button id="resetProgress" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer">Reset progress</button></div>
+  <div class="confidence" style="margin-top:24px">
+    <h4 style="margin:0 0 8px">📊 Your Self-Confidence Rating</h4>
+    <p style="color:var(--mute);margin:0 0 8px">How confident do you feel managing all 5 platforms right now?</p>
+    <input type="range" min="1" max="10" value="5" id="confSlider"/>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px"><span>1 · "yikes"</span><span class="val" id="confVal">5</span><span>10 · "I run agencies"</span></div>
+  </div>
+</section>
+
+<footer>
+  Built for Virtual Assistants who manage websites. Designed to be your reference — bookmark and revisit anytime. Aesthetic, mobile-friendly, and progress-saving (your browser remembers your lessons, quizzes, and checklists).
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <header>
+      <h3 id="modalTitle">Lesson</h3>
+      <button onclick="closeModal()">✕ Close</button>
+    </header>
+    <div class="body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ============= DATA =============
+const PLATFORMS = ['WordPress','Wix','Squarespace','Webflow','Shopify'];
+const CHIPS = {WordPress:'chip-wp', Wix:'chip-wix', Squarespace:'chip-sq', Webflow:'chip-wf', Shopify:'chip-sh'};
+
+// SVG mock generator — produces a consistent platform "screenshot" with labeled chrome.
+function mockSVG(platform, title){
+  const palettes = {
+    WordPress: {bg:'#1d2327', top:'#1d2327', accent:'#21759b', side:'#23282d', txt:'#ffffff', tag:'WP-ADMIN'},
+    Wix:       {bg:'#ffffff', top:'#116dff', accent:'#fbbd71', side:'#f4f6fa', txt:'#0e1430', tag:'WIX EDITOR'},
+    Squarespace:{bg:'#ffffff', top:'#000000', accent:'#000000', side:'#f5f5f5', txt:'#111111', tag:'SQUARESPACE'},
+    Webflow:   {bg:'#1e1e1e', top:'#0d0d0d', accent:'#4353ff', side:'#2a2a2a', txt:'#ffffff', tag:'WEBFLOW DESIGNER'},
+    Shopify:   {bg:'#f6f6f7', top:'#1a1a1a', accent:'#95bf47', side:'#ffffff', txt:'#111111', tag:'SHOPIFY ADMIN'}
+  };
+  const p = palettes[platform];
+  return `<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
+    <rect width="720" height="380" rx="10" fill="${p.bg}"/>
+    <!-- Top bar -->
+    <rect x="0" y="0" width="720" height="36" fill="${p.top}"/>
+    <circle cx="14" cy="18" r="5" fill="#ef4444"/><circle cx="32" cy="18" r="5" fill="#f59e0b"/><circle cx="50" cy="18" r="5" fill="#22c55e"/>
+    <rect x="80" y="9" width="240" height="18" rx="9" fill="rgba(255,255,255,0.12)"/>
+    <text x="90" y="22" font-family="Inter,sans-serif" font-size="11" fill="${p.tag==='SQUARESPACE'||p.tag==='SHOPIFY ADMIN'?'#9aa3c7':'#cdbfff'}">${p.tag}</text>
+    <text x="600" y="22" font-family="Inter,sans-serif" font-size="11" fill="${p.tag==='SQUARESPACE'||p.tag==='SHOPIFY ADMIN'?'#9aa3c7':'#cdbfff'}">VA User · v2026</text>
+    <!-- Sidebar -->
+    <rect x="0" y="36" width="160" height="344" fill="${p.side}"/>
+    ${[0,1,2,3,4,5,6].map(i=>`<rect x="14" y="${56+i*38}" width="132" height="22" rx="6" fill="${i===2?p.accent:'rgba(0,0,0,0.06)'}" opacity="${i===2?0.9:1}"/>
+      <text x="22" y="71" font-family="Inter,sans-serif" font-size="11" fill="${i===2?'#ffffff':p.txt}">${['Dashboard','Pages','Editor','Media','Menus','Plugins','Settings'][i]}</text>
+      `.replace('71', 71+i*38)).join('')}
+    <!-- Canvas -->
+    <rect x="180" y="56" width="520" height="304" rx="10" fill="${p.tag==='WEBFLOW DESIGNER'?'#111':'#ffffff'}" stroke="rgba(0,0,0,0.15)"/>
+    <text x="200" y="84" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="${p.tag==='WEBFLOW DESIGNER'?'#fff':'#111'}">${title}</text>
+    <rect x="200" y="100" width="360" height="14" rx="3" fill="#e2e8f0"/>
+    <rect x="200" y="120" width="280" height="14" rx="3" fill="#e2e8f0"/>
+    <rect x="200" y="150" width="200" height="36" rx="6" fill="${p.accent}"/>
+    <text x="220" y="173" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Primary Action</text>
+    <rect x="200" y="210" width="220" height="120" rx="8" fill="#e2e8f0"/>
+    <rect x="440" y="210" width="220" height="120" rx="8" fill="#f1f5f9"/>
+    <text x="450" y="232" font-family="Inter,sans-serif" font-size="12" fill="#111">[Image / Block placeholder]</text>
+    <text x="210" y="232" font-family="Inter,sans-serif" font-size="12" fill="#111">[Editable section]</text>
+  </svg>`;
+}
+
+// =============== LESSONS ===============
+const LESSONS = [
+  {
+    id:'l1', title:'Safe Login & Access',
+    objective:'Log into each of the 5 platforms as a VA without compromising client security.',
+    goal:'After this lesson, you can accept staff invites, set up 2FA, and never touch the client\'s primary password.',
+    description:'A VA who logs in safely is invisible to attackers. Use staff/collaborator invites tied to your own email, enable 2FA, and never share credentials over chat. Each platform handles team access differently — let\'s learn them.',
+    analogy:'Think of it like getting your own house key from the homeowner instead of "borrowing" the master key from a hook by the door.',
+    perPlatform: {
+      WordPress: ['Ask client to go to <b>Users → Add New</b>.','Role: <b>Editor</b> (not Administrator) unless you need to install plugins.','You receive an email — set your password using a strong unique one.','Enable 2FA via plugin (e.g., Wordfence 2FA).','Bookmark <code>site.com/wp-admin</code>.'],
+      Wix: ['Client visits dashboard → <b>Settings → Roles & Permissions</b>.','Invite your email as <b>Website Manager</b> or custom role.','Accept the invite, log in via wix.com.','Enable 2FA in your Wix account settings.','Bookmark <code>manage.wix.com</code>.'],
+      Squarespace: ['Client opens <b>Settings → Permissions → Invite Contributor</b>.','Role: <b>Editor</b> or <b>Admin</b> as scope requires.','Accept invitation. Use your own Squarespace login.','Enable 2FA in profile settings.','Bookmark <code>account.squarespace.com</code>.'],
+      Webflow: ['Client invites you under <b>Site settings → People</b> with role <b>Editor</b> or <b>Designer</b>.','Workspace-level invites for multi-site.','Set up account with 2FA.','Bookmark <code>webflow.com/dashboard</code>.'],
+      Shopify: ['Client goes to <b>Settings → Users and permissions → Add staff</b>.','Limit permissions to what\'s needed (e.g., Themes, Pages).','Accept invite from your email.','Enable 2FA in staff profile.','Bookmark <code>admin.shopify.com/store/SLUG</code>.']
+    },
+    mistakes:[
+      'Storing the client password in a chat thread or sticky note.',
+      'Logging in as the client\'s own account — actions look like client did them, breaking audit logs.',
+      'Giving yourself Owner/Admin when Editor is enough — over-privileged accounts are the #1 source of accidental damage.'
+    ],
+    scenario:'<b>Scenario:</b> The client says "just use my password, easier!". What do you do?<br><b>Best practice:</b> Politely decline. Ask for a staff invite instead. Explain that your actions need to be traceable and the client\'s account should never leave their control.',
+    quiz:[
+      {q:'What is the safest way to access a client\'s WordPress site?', opts:['Use the client\'s main admin password they texted you','Ask the client to create a separate Editor account for your email','Share a Google Doc with the password'], a:1},
+      {q:'Why give yourself an Editor role instead of Admin?', opts:['Editors can install plugins','Editors cannot accidentally delete the site or break billing','Editors get a discount'], a:1},
+      {q:'2FA stands for...', opts:['Forty-Forty Authentication','Two-Factor Authentication','File-Format Adapter'], a:1}
+    ]
+  },
+  {
+    id:'l2', title:'Editor Anatomy (all 5 platforms)',
+    objective:'Recognize the same 5 building blocks across every platform: sidebar, canvas, settings panel, media, publish button.',
+    goal:'You can walk into any of the 5 platforms and find Dashboard, Pages, Media, Menus, and Publish within 60 seconds.',
+    description:'Every car has a wheel, a gas pedal, and brakes — but they\'re placed differently. Every website editor has the same five organs, just with different names. Memorize the anatomy and you\'ll never feel lost on a new platform.',
+    analogy:'Imagine learning that "Pages" in WordPress = "Pages & Menu" in Wix = "Pages" panel in Squarespace = "Pages" panel in Webflow = "Pages" in Shopify Online Store. Once you map it once, you map it forever.',
+    perPlatform:{
+      WordPress:['Top admin bar (yourname / site-name)','Left vertical sidebar with sections','Main work area: Block Editor (Gutenberg)','Right settings sidebar (Page/Block properties)','Top-right Publish/Update button'],
+      Wix:['Top bar with logo / device toggle / Publish','Left vertical icons: Pages, Apps, Design, Add','Center canvas with drag-and-drop','Right contextual inspector','Top-right Publish'],
+      Squarespace:['Left vertical sidebar: Pages, Design, Commerce, Marketing','Center page preview','Click any section → inline edit + side panel','No Publish — auto-save (with confirmation prompts)'],
+      Webflow:['Top bar with device-width toggles','Left panel: Pages, Navigator, Add panel, CMS, Ecom, Assets','Right panel: Style, Settings, Element Inspector','Canvas in middle','Top-right Publish dropdown'],
+      Shopify:['Left admin nav: Home, Orders, Products, Customers, Content, Online Store','Theme customizer is a separate page: Sections list on left, live preview center, settings right','Save button top-right']
+    },
+    mistakes:['Confusing Squarespace\'s "auto save" with "publish" — for paid sites you must confirm the live update.','In Webflow, editing in the Designer vs the Editor are different experiences — content edits should use the Editor.','In Shopify, the Pages list (Online Store → Pages) is different from Products and from theme content.'],
+    scenario:'<b>Scenario:</b> A new client hands you Shopify access and asks "can you change the homepage banner?". Where do you go?<br><b>Answer:</b> Online Store → Themes → Customize → Home template → click the Image Banner section → upload new image → Save.',
+    quiz:[
+      {q:'Where does Wix keep its menu structure?', opts:['Settings → Domain','Pages & Menu → Site Menu','Apps → Menu'], a:1},
+      {q:'In Webflow, which view should a content-only VA use?', opts:['The Designer','The Editor','The CSS Inspector'], a:1},
+      {q:'What\'s the equivalent of WordPress "Pages" in Shopify?', opts:['Products list','Online Store → Pages','Customers'], a:1}
+    ]
+  },
+  {
+    id:'l3', title:'Uploading & Editing Pages',
+    objective:'Create a new page or edit an existing one safely on each platform.',
+    goal:'Create, duplicate, edit, save, and revert a page without breaking the site.',
+    description:'The bread and butter of website VA work. Before any edit, duplicate (or back up) the page. Edit in a draft when possible. Test mobile before publishing.',
+    analogy:'Treat every page edit like cooking — measure twice, taste, then serve. The "duplicate first" rule is your kitchen towel.',
+    perPlatform:{
+      WordPress:['Pages → All Pages → hover row → <b>Clone</b> (if Duplicate plugin) or copy content manually','Add New → title → blocks (Heading, Image, Paragraph)','Set Featured Image in right sidebar','Save Draft → Preview → Publish'],
+      Wix:['Pages & Menu → page → ⋯ → Duplicate','Open the duplicate → drag/edit elements','Use device toggle to check mobile','Click Publish'],
+      Squarespace:['Pages → ⋯ on page → Duplicate Page','Open duplicate → click sections to edit','Page History tracks every change','Save (top-left)'],
+      Webflow:['Pages → ⋯ → Duplicate','Open duplicate → edit elements; lock structure of CMS pages','Preview → Publish to Staging → review → Publish to Domain'],
+      Shopify:['Online Store → Pages → ⋯ → Duplicate (or "Save as new")','Edit content in the rich text editor','Visibility: hidden until ready, then visible','Save']
+    },
+    mistakes:['Editing the live page directly without a duplicate — one wrong click ruins the customer-facing version.','Forgetting to set the new page\'s URL/slug to lowercase-dashes.','Not adding the new page to the navigation menu.'],
+    scenario:'<b>Scenario:</b> Client says "redo the About page". You should: duplicate → edit duplicate → preview → swap nav link → unpublish old. Never edit the live About in place if it has paid traffic.',
+    quiz:[
+      {q:'Before editing the homepage, you should...', opts:['Just edit it live','Duplicate the page first or take a backup','Delete the page and start over'], a:1},
+      {q:'A good page slug looks like:', opts:['/About Us (Final FINAL).html','/about-us','/AboutUs%20v2'], a:1},
+      {q:'Page History in Squarespace stores changes for...', opts:['1 day','30 days','Forever'], a:1}
+    ]
+  },
+  {
+    id:'l4', title:'Adding & Replacing Images',
+    objective:'Add, replace, and optimize images on each platform.',
+    goal:'Upload a properly-sized, named, alt-tagged, compressed image to any platform in under 3 minutes.',
+    description:'Images are usually the #1 cause of slow pages. Use the right format (JPEG/WebP for photos, SVG/PNG for graphics), resize before upload, write alt text, and let the platform lazy-load it.',
+    analogy:'Uploading a 12 MB photo to a website is like trying to mail a couch when a postcard would do.',
+    perPlatform:{
+      WordPress:['Media → Add New (drag-and-drop)','Or inside post: Image block → Upload','Alt text on right sidebar','Replace: click image → toolbar → Replace'],
+      Wix:['Click image element → Change Image → Upload Media or Wix Media','Drag corner to resize on canvas','Alt text in Settings → SEO tab of image'],
+      Squarespace:['Image block → Edit (pencil) → Replace','Add Caption / Description for SEO','Asset Library stores reusable images'],
+      Webflow:['Asset panel → upload','Drag image onto canvas or replace existing','Right panel → Settings → Alt Text → "Custom description"'],
+      Shopify:['Inside page or product: Files → Upload','Or theme image picker → Replace','Alt text in image properties (Files → image → ⋯ → Edit alt text)']
+    },
+    mistakes:['Uploading a 6000×4000 photo without resizing.','Empty alt text (or worse: "image1.jpg") — bad for SEO and accessibility.','Using PNG for full-color photographs (file becomes 5× larger than necessary).'],
+    scenario:'<b>Scenario:</b> Client emails a 25 MB photo. Steps: 1) Resize to ~1920px wide. 2) Convert to WebP/JPEG. 3) Run through TinyPNG/Squoosh. 4) Rename to lowercase-dashes. 5) Upload. 6) Add alt text. 7) Verify on mobile.',
+    quiz:[
+      {q:'Which format is best for a logo with transparency?', opts:['JPEG','SVG or PNG','BMP'], a:1},
+      {q:'Good alt text for a photo of a barista pouring milk:', opts:['IMG_2845','barista','Barista pouring milk into a latte to make heart-shaped art'], a:2},
+      {q:'Why does file size matter?', opts:['It doesn\'t — bandwidth is free','Bigger images slow the site, hurt SEO and conversions','Bigger is better for Google'], a:1}
+    ]
+  },
+  {
+    id:'l5', title:'Menus & Navigation',
+    objective:'Add, remove, and rearrange menu items including dropdowns and submenus.',
+    goal:'You can build a 2-level navigation (e.g., Services → 3 sub-pages) on any of the 5 platforms.',
+    description:'Navigation is how visitors find anything. A broken menu = a broken site in the visitor\'s mind. Plan the structure on paper first.',
+    analogy:'The menu is the table of contents of the site. Confuse it and visitors leave.',
+    perPlatform:{
+      WordPress:['Appearance → Menus → choose or create menu','Add pages, custom links, or categories','Drag items right to make a sub-item','Assign to a theme location (Primary / Footer)','Save'],
+      Wix:['Pages & Menu → Site Menu','Drag pages to reorder','To create dropdown: drag a page under another → it becomes a sub-item','Or add a Folder for grouping'],
+      Squarespace:['Pages panel → drag pages into the "Main Navigation" group','Create a "Folder" page to nest items as a dropdown','Items in "Not Linked" do not appear in nav'],
+      Webflow:['Navbar component → click each link → set href','For dropdown: use the built-in Dropdown component, edit dropdown links','Style states (hover/open) in Style panel'],
+      Shopify:['Online Store → Navigation → Main menu → Add menu item','Nest items by dragging under a parent','Save']
+    },
+    mistakes:['Leaving an item linked to "#" (placeholder) by accident.','Hiding a page from the menu but expecting visitors to find it via direct link.','Building a 4-level dropdown — usability nightmare on mobile.'],
+    scenario:'<b>Scenario:</b> Client wants Services → Web, Branding, SEO as sub-items.<br><b>WP:</b> Add Web/Branding/SEO pages, drag them under Services in Appearance→Menus.<br><b>Wix:</b> Drag the three under Services in Site Menu.<br><b>Sq:</b> Make Services a Folder, put 3 pages inside.<br><b>Webflow:</b> Replace Services link with a Dropdown component, add 3 links.<br><b>Shopify:</b> Navigation → Main menu → add each as nested item under Services.',
+    quiz:[
+      {q:'In Squarespace, how do you create a dropdown?', opts:['Use a Folder page and put items inside','Use HTML hack','You can\'t'], a:0},
+      {q:'Best max depth for a public menu:', opts:['1 level (flat)','2 levels (parent + sub)','5 levels'], a:1},
+      {q:'Where do WordPress menus get assigned?', opts:['Appearance → Menus → Theme locations','Settings → Permalinks','Plugins'], a:0}
+    ]
+  },
+  {
+    id:'l6', title:'Adding Blog Posts',
+    objective:'Publish a complete blog post on any platform, with featured image, categories, and SEO meta.',
+    goal:'A polished, SEO-friendly blog post live in under 20 minutes.',
+    description:'A great post structure: H1 (title), intro paragraph, H2 subheads, short paragraphs, an image with alt text, a CTA at the end. Always set the featured image (it\'s the OG image too) and SEO meta.',
+    analogy:'A blog post is a sandwich — bread (intro/outro), filling (your insight), and condiments (images and links). Skip the bread, and it\'s a mess.',
+    perPlatform:{
+      WordPress:['Posts → Add New → Title (H1)','Compose blocks; assign Category and Tag in right sidebar','Featured Image → upload','Yoast/Rank Math → fill title, meta description','Publish or Schedule'],
+      Wix:['Blog → Create New Post → write','Add cover image, categories, hashtags','Settings tab → Author, SEO','Publish / Save & Schedule'],
+      Squarespace:['Pages → Blog → + Add Post','Compose, add Excerpt, Featured Image','Categories/Tags in right panel','Status → Published / Scheduled'],
+      Webflow:['CMS → Blog Posts collection → New Blog Post','Fill title, slug, body, thumbnail, SEO fields','Save → Publish (toggle live)'],
+      Shopify:['Online Store → Blog posts → Add post','Choose Blog (e.g., News)','Featured image, excerpt, tags','SEO listing → edit title and description','Visibility → Visible or Schedule']
+    },
+    mistakes:['Forgetting the Featured Image — social previews look broken.','Pasting from Word/Google Docs without "Paste as plain text" — kills formatting.','Skipping the meta description — Google writes a worse one for you.'],
+    scenario:'<b>Scenario:</b> Client wants a series of 4 posts scheduled weekly. You write all 4, set Publish dates 7 days apart, verify each schedule, then preview the blog index.',
+    quiz:[
+      {q:'Featured image is also used for...', opts:['Storage backup','Social media share preview (OG image)','Footer credit'], a:1},
+      {q:'Good meta description length:', opts:['10 chars','140–160 chars','500 chars'], a:1},
+      {q:'When pasting from Google Docs, you should...', opts:['Paste as plain text and reformat','Just paste, formatting will be fine','Always export as PDF first'], a:0}
+    ]
+  },
+  {
+    id:'l7', title:'Embedding Code, Forms & Videos',
+    objective:'Safely embed third-party widgets (Calendly, YouTube, Stripe, Maps) on every platform.',
+    goal:'Drop any embed snippet into any platform and have it render and function.',
+    description:'Every platform has a "Custom HTML" / "Embed" block. Paste the code, save, and preview. Always test on mobile because some embeds (Calendly) need explicit min-height.',
+    analogy:'Embed blocks are like power outlets — every house has them, just in different walls.',
+    perPlatform:{
+      WordPress:['Insert → Custom HTML block → paste','For Calendly: use the official block or HTML','For YouTube: paste the URL → auto-embeds'],
+      Wix:['Add → Embed → Embed HTML / iFrame','Paste code, resize box','Some apps available in App Market (Calendly app exists)'],
+      Squarespace:['Add Section → Code block → paste','Use HTML mode (not Markdown) for snippets','Click outside to render'],
+      Webflow:['Add → Embed → paste code','Custom code with &lt;script&gt; will only render on published site (not in Designer preview)','Save → Publish to test'],
+      Shopify:['Pages: rich-text editor → "&lt;/&gt;" icon → paste HTML','Theme: section → Custom liquid section → paste','For sitewide: theme.liquid &lt;head&gt; for analytics']
+    },
+    mistakes:['Pasting a &lt;script&gt; into a richtext-only editor — it gets stripped.','Embedding without setting min-height — widget appears collapsed.','Adding tracking pixels twice (once via plugin, once via custom code) — double-counts everything.'],
+    scenario:'<b>Scenario:</b> Add a Calendly inline booking widget to a Squarespace About page.<br>Steps: Page → Edit → Add Section → Code block → paste Calendly snippet → set min-height 700px → preview on mobile → save.',
+    quiz:[
+      {q:'For YouTube embeds, you should...', opts:['Use the iframe code or paste the URL directly','Download the video and re-upload','Screenshot the player'], a:0},
+      {q:'Webflow embed scripts render where?', opts:['In the Designer preview','Only on the published site','Never'], a:1},
+      {q:'Why set min-height on Calendly?', opts:['So it doesn\'t collapse to 0 px','To slow the page','To hide it'], a:0}
+    ]
+  },
+  {
+    id:'l8', title:'Mobile Preview & Responsive Checks',
+    objective:'Verify any page works on phone, tablet, and desktop before publish.',
+    goal:'Catch overlapping text, oversized images, hidden buttons, and broken nav at mobile width.',
+    description:'Most visitors are on phones. Every platform has a device toggle. Use it. Then open the live site on your actual phone for a final check.',
+    analogy:'Designing a page without checking mobile is like baking a cake without tasting the batter.',
+    perPlatform:{
+      WordPress:['Editor → top bar → device toggle (or browser DevTools)','Most themes are responsive by default','Test the menu at mobile width — hamburger should expand'],
+      Wix:['Top bar device toggle: Desktop / Mobile','Mobile editor has separate layout — drag/hide elements per breakpoint'],
+      Squarespace:['Bottom-left phone/tablet icon to preview','Fluid Engine handles auto-resizing; check section by section'],
+      Webflow:['Top bar shows 4 breakpoints: Desktop, Tablet, Mobile-L, Mobile-P','Each breakpoint can have its own styles (mobile-first)'],
+      Shopify:['Theme customizer → top toolbar → device toggle','For pages: open on phone or use browser DevTools (F12)']
+    },
+    mistakes:['Skipping the mobile pass and discovering after publish.','Forcing fixed pixel widths instead of percentages or relative units (Webflow advanced).','Hiding important CTAs only on mobile because they "look ugly".'],
+    scenario:'<b>Scenario:</b> Client says hero image looks great on desktop but cuts off on phone. In Wix Mobile editor, reposition or replace with a tighter cropped mobile version.',
+    quiz:[
+      {q:'Most website visitors use:', opts:['Desktop','Mobile','Smart fridges'], a:1},
+      {q:'In Webflow you should design...', opts:['Mobile-last','Mobile-first (or at least test all breakpoints)','Only on desktop'], a:1},
+      {q:'A hamburger menu is...', opts:['A bug','The 3-line icon that opens the mobile nav','A new Squarespace template'], a:1}
+    ]
+  },
+  {
+    id:'l9', title:'Publishing Changes',
+    objective:'Push your edits to the live site safely.',
+    goal:'Understand draft vs preview vs live across all 5 platforms.',
+    description:'WordPress and Webflow have explicit draft/publish flow. Wix saves separately from publishing. Squarespace auto-saves and asks before publishing on paid plans. Shopify themes have a separate Save button. Knowing the difference avoids accidental live changes.',
+    analogy:'Saving = closing the kitchen for the night. Publishing = opening the restaurant doors.',
+    perPlatform:{
+      WordPress:['Save Draft for unfinished work','Preview → opens in new tab','Publish makes it live','Pending Review to send to editor'],
+      Wix:['Save (Ctrl+S) — stores in editor','Preview — see what visitors will see','Publish — goes live'],
+      Squarespace:['Save → confirms live update','Use "Not Linked" page area to draft new pages first'],
+      Webflow:['Save (auto)','Publish to webflow.io staging URL → review','Publish to custom domain when ready'],
+      Shopify:['Pages: Visibility (visible/hidden/scheduled)','Themes: Save in customizer; Publish theme from Themes list to swap live']
+    },
+    mistakes:['Hitting Publish in Webflow on the live domain when you meant staging.','Forgetting to set Squarespace post Status to Published — it stays as Draft forever.','Saving in Wix without Publishing and wondering why visitors don\'t see changes.'],
+    scenario:'<b>Scenario:</b> You\'re testing a redesign in Webflow. Publish only to <code>your-site.webflow.io</code> first. Share the staging link with the client. After approval, publish to the production domain.',
+    quiz:[
+      {q:'In Wix, "Save" makes changes...', opts:['Live for visitors','Visible only to editors / inside the editor','Permanently undeletable'], a:1},
+      {q:'Webflow lets you publish to:', opts:['Only the live domain','Staging (webflow.io) + the live domain','Email only'], a:1},
+      {q:'Squarespace draft post stays hidden until status is set to:', opts:['Pending','Published or Scheduled','Removed'], a:1}
+    ]
+  },
+  {
+    id:'l10', title:'Scheduling Posts',
+    objective:'Schedule a blog post to publish at a future date and time.',
+    goal:'A campaign with 4 scheduled posts that fire automatically.',
+    description:'Scheduling lets you batch-create content and ship it on cadence. Always verify the time zone in the platform\'s account settings before scheduling.',
+    analogy:'Like setting your coffee maker the night before — the coffee brews while you sleep.',
+    perPlatform:{
+      WordPress:['Right sidebar → Publish "Immediately" link → set date+time','Button changes to "Schedule"','Time zone in Settings → General'],
+      Wix:['Blog posts only: post settings → "Publish on" → date','Check Site language & region for timezone'],
+      Squarespace:['Post Status → Scheduled → set date+time','Confirm in confirmation modal'],
+      Webflow:['CMS items can have a "Published date" field; manual republish required to push site if it\'s static','Use CMS API or third-party scheduler for true automation'],
+      Shopify:['Blog post → Visibility → "Set visibility" → date+time']
+    },
+    mistakes:['Wrong time zone — your "9 AM Monday" might fire at 1 AM Sunday.','Scheduling a post but forgetting it depends on a Featured Image that isn\'t set.','In Webflow, expecting site-wide publish to auto-trigger when a CMS item goes live — only the CMS item updates, not the whole static design.'],
+    scenario:'<b>Scenario:</b> Client wants 4 posts every Tuesday at 9 AM. Set timezone first. Then in WP: Posts → write 4 drafts → schedule each Tuesday 9 AM → check the Scheduled tab.',
+    quiz:[
+      {q:'First thing to check before scheduling:', opts:['Image size','Time zone setting','Author bio'], a:1},
+      {q:'In Shopify, scheduling is set under:', opts:['Visibility → Set visibility','Save → Schedule','Domains'], a:0},
+      {q:'Webflow can schedule:', opts:['Whole sites only','CMS item publish dates (with limits)','Nothing'], a:1}
+    ]
+  },
+  {
+    id:'l11', title:'Per-Page SEO Settings',
+    objective:'Set title tag, meta description, slug, OG image, and canonical URL per page.',
+    goal:'Every page you publish has correct meta — no defaults left in.',
+    description:'SEO meta is the elevator pitch for search engines. Title tag = headline (≤60 chars). Meta description = 1-2 sentence summary (140-160 chars). Slug = lowercase-dashes-and-keywords. OG image = 1200×630 social preview.',
+    analogy:'Meta tags are the cover and back-blurb of a book at the library shelf — they decide if someone picks it up.',
+    perPlatform:{
+      WordPress:['Yoast / Rank Math meta box below editor','SEO Title, Meta Description, Slug, Focus Keyphrase','Social tab for OG image/title/description'],
+      Wix:['Page Settings (gear) → SEO Basics → title, description, URL','Advanced SEO → meta tags, robots, social share image'],
+      Squarespace:['Page settings (gear) → SEO → title and description','Marketing → SEO appearance for global defaults'],
+      Webflow:['Page settings → SEO tab → title, description','OG fields under Open Graph section'],
+      Shopify:['Each product/page/blog post: scroll to "Search engine listing" → Edit website SEO','Title, description, URL handle']
+    },
+    mistakes:['Leaving the default "Home | My Awesome Site" title from the template.','Duplicate meta descriptions across pages — Google may ignore them.','Slug like <code>/page-id-12384</code> instead of <code>/about-our-team</code>.'],
+    scenario:'<b>Scenario:</b> Client wants the Services page to rank for "wedding photography Toronto". You set Title: "Wedding Photography in Toronto | Studio Name". Description: "Award-winning wedding photography in Toronto — see real wedding galleries and book a consultation today.". Slug: <code>/wedding-photography-toronto</code>.',
+    quiz:[
+      {q:'Ideal SEO title length:', opts:['Up to ~60 characters','Up to 200 characters','Doesn\'t matter'], a:0},
+      {q:'OG image size:', opts:['200×200','1200×630','3000×3000'], a:1},
+      {q:'A good slug:', opts:['/about-us','/About Us (final)','/p?id=12'], a:0}
+    ]
+  },
+  {
+    id:'l12', title:'Troubleshooting "The Site Is Broken"',
+    objective:'Diagnose any visual or functional bug systematically — never with panic.',
+    goal:'Walk through a 6-step triage flow and resolve or escalate within 30 minutes.',
+    description:'When a client messages "site is broken!", calm and method beat speed. Reproduce → isolate → roll back if needed → fix → verify → communicate.',
+    analogy:'A doctor doesn\'t prescribe before asking "where does it hurt?" Same for websites — ask, reproduce, then act.',
+    perPlatform:{
+      WordPress:['Hard refresh (Ctrl+F5)','Disable last installed plugin','Switch to default theme to test','Check host status page','Restore latest backup'],
+      Wix:['Hard refresh / try incognito','Editor → Site History → restore last good snapshot','Disable last added App from App Market','Open a Wix support ticket'],
+      Squarespace:['Hard refresh','Page History → restore last good version','Disable custom CSS / Code Injection edits','Contact Squarespace 24/7 chat'],
+      Webflow:['Open last Backup → restore','Check Custom Code area for syntax errors','Verify domain DNS and SSL status','Contact Webflow support'],
+      Shopify:['Hard refresh','Themes → Older versions → publish previous theme','Disable last installed App','Check Shopify Status page']
+    },
+    mistakes:['Making 5 fixes at once — you can\'t tell what actually solved it.','Telling the client "it works fine on my computer" without checking incognito + mobile.','Not taking a screenshot or recording the bug before fixing — no proof, no audit trail.'],
+    scenario:'<b>Scenario:</b> Client: "the homepage is white!". Steps: 1) Hard refresh. 2) Open in incognito. 3) Check on phone. 4) View page source — JS error? 5) Look at recent edits. 6) Restore backup if needed. 7) Update client with timestamps.',
+    quiz:[
+      {q:'First step when client says "site is broken":', opts:['Roll back everything','Reproduce the issue (incognito + mobile + browser console)','Email the host immediately'], a:1},
+      {q:'A safe rollback uses:', opts:['The Last Backup before the broken state','A random older backup','No backup'], a:0},
+      {q:'Why open in incognito?', opts:['To bypass your editor session and see what visitors see','To bypass tax','It loads faster'], a:0}
+    ]
+  }
+];
+
+// =============== TROUBLESHOOTING FLOWS ===============
+const FLOWS = [
+  {symptom:'Broken layout / elements out of place', steps:[
+    {t:'q', text:'Did you recently update a plugin / app / theme?'},
+    {t:'step', text:'Roll back to the previous version (Themes → Older versions in Shopify, Plugins → deactivate in WP).'},
+    {t:'q', text:'Did you paste custom HTML/CSS recently?'},
+    {t:'step', text:'Remove the last code injection — even one stray "&lt;" can break the page.'},
+    {t:'fix', text:'Hard refresh (Ctrl+F5). If still broken, restore the latest backup.'}
+  ]},
+  {symptom:'Image not showing', steps:[
+    {t:'q', text:'Does the image URL load directly in browser?'},
+    {t:'step', text:'If 404: re-upload or fix the broken path.'},
+    {t:'step', text:'If 403: file permissions/CDN issue — contact host.'},
+    {t:'fix', text:'Common fix: rename file (no spaces/special chars) and reupload.'}
+  ]},
+  {symptom:'Form not submitting', steps:[
+    {t:'q', text:'Is there a "Thank you" redirect or success message?'},
+    {t:'step', text:'Submit a test entry yourself and check spam folder of recipient.'},
+    {t:'step', text:'Check form integration (Mailchimp/HubSpot/Klaviyo) — re-authenticate if disconnected.'},
+    {t:'fix', text:'Most common cause: SMTP not configured. Install WP Mail SMTP or use a transactional email service.'}
+  ]},
+  {symptom:'Site is slow', steps:[
+    {t:'q', text:'Run PageSpeed Insights — what is the largest contentful paint?'},
+    {t:'step', text:'Compress / replace oversized images (the #1 cause).'},
+    {t:'step', text:'Disable unused plugins/apps.'},
+    {t:'step', text:'Enable caching (W3 Total Cache / WP Rocket / hosting CDN).'},
+    {t:'fix', text:'Target: under 3s mobile load, 90+ PageSpeed score.'}
+  ]},
+  {symptom:'SSL warning ("Not Secure")', steps:[
+    {t:'alert', text:'This is a red flag — escalate immediately if visitors are affected.'},
+    {t:'step', text:'Check hosting/SSL certificate dashboard.'},
+    {t:'step', text:'Renew the certificate (auto-renew with Let\'s Encrypt typically).'},
+    {t:'step', text:'Force HTTPS in WP: Settings → General → both URLs https. Shopify/Wix/Sq/Webflow handle automatically.'},
+    {t:'fix', text:'Clear cache and test in incognito.'}
+  ]},
+  {symptom:'404 — Page not found', steps:[
+    {t:'q', text:'Did the page slug change recently?'},
+    {t:'step', text:'Set up a 301 redirect from the old URL to the new URL.'},
+    {t:'step', text:'WP: Redirection plugin. Shopify: Online Store → Navigation → URL Redirects. Wix/Sq/Webflow: built-in redirect manager.'},
+    {t:'fix', text:'Verify in incognito then update any internal links.'}
+  ]},
+  {symptom:'Site crashed / white screen of death', steps:[
+    {t:'alert', text:'WP "WSOD" usually = bad plugin or PHP error.'},
+    {t:'step', text:'Access site via FTP/cPanel → wp-content/plugins → rename "plugins" to "plugins_off" to disable all.'},
+    {t:'step', text:'Site back up? Re-enable plugins one by one to find culprit.'},
+    {t:'fix', text:'Restore backup if still broken; contact host.'}
+  ]},
+  {symptom:'Domain not resolving', steps:[
+    {t:'q', text:'Did the domain just expire or transfer?'},
+    {t:'step', text:'Check WHOIS for expiry. Renew immediately if expired.'},
+    {t:'step', text:'Verify DNS A/CNAME records point to host correctly.'},
+    {t:'fix', text:'DNS changes can take up to 48 hours to propagate globally.'}
+  ]},
+  {symptom:'Mobile menu won\'t open', steps:[
+    {t:'q', text:'Is there a JS error in browser console?'},
+    {t:'step', text:'Open DevTools (F12) → Console tab → look for red errors.'},
+    {t:'step', text:'Disable recent custom code/theme tweaks.'},
+    {t:'fix', text:'Common in WP after theme update: switch theme or restore.'}
+  ]},
+  {symptom:'Logo or brand image blurry', steps:[
+    {t:'q', text:'Is the source file at least 2× the display size?'},
+    {t:'step', text:'Re-export from designer at 2× retina resolution.'},
+    {t:'step', text:'For logos, prefer SVG — vector, infinitely sharp.'},
+    {t:'fix', text:'Avoid resizing a small image to bigger — quality is lost.'}
+  ]},
+  {symptom:'Wrong fonts loading', steps:[
+    {t:'q', text:'Did you upload a new font file or change theme?'},
+    {t:'step', text:'Check font file format (woff2 preferred).'},
+    {t:'step', text:'Ensure font CSS @font-face declarations match the file path.'},
+    {t:'fix', text:'In Squarespace/Wix/Webflow, switch font from picker; clear cache.'}
+  ]},
+  {symptom:'Search Console error spike', steps:[
+    {t:'step', text:'Open Google Search Console → Coverage / Pages report.'},
+    {t:'step', text:'Identify type: 404, server error, soft 404, noindex.'},
+    {t:'step', text:'Fix the underlying page or set proper redirect.'},
+    {t:'fix', text:'Resubmit sitemap once fixed.'}
+  ]},
+  {symptom:'Checkout failing (Shopify/WooCommerce)', steps:[
+    {t:'alert', text:'This is a revenue-loss issue — escalate today.'},
+    {t:'step', text:'Test a real checkout yourself (small amount).'},
+    {t:'step', text:'Check payment gateway connection (Stripe/Shopify Payments).'},
+    {t:'step', text:'Review recent app/plugin installs that touch checkout.'},
+    {t:'fix', text:'Disable last app; if still broken, contact platform support immediately.'}
+  ]},
+  {symptom:'Emails from contact form going to spam', steps:[
+    {t:'step', text:'Set up SPF and DKIM records on the domain.'},
+    {t:'step', text:'Use a transactional email service (Postmark, Brevo, SendGrid).'},
+    {t:'step', text:'Avoid "from" address being a free Gmail/Yahoo.'},
+    {t:'fix', text:'Test with mail-tester.com to score deliverability.'}
+  ]},
+  {symptom:'Custom code "stripped" after save', steps:[
+    {t:'q', text:'Are you editing in a richtext editor?'},
+    {t:'step', text:'Switch to HTML/Code view, paste, then save.'},
+    {t:'step', text:'For repeat usage, save it in the site\'s Custom Code (head/footer) settings.'},
+    {t:'fix', text:'In Webflow, &lt;script&gt; tags only run on published sites, not Designer preview.'}
+  ]}
+];
+
+// =============== FLASHCARDS ===============
+const FLASHCARDS = [
+  {f:'What\'s the safest VA login role on WordPress?', b:'Editor — not Administrator, unless you need to manage plugins/billing.'},
+  {f:'Wix Editor URL?', b:'manage.wix.com → click your site → Edit Site.'},
+  {f:'Squarespace Page History retention?', b:'Up to 30 days of revisions per page.'},
+  {f:'Webflow staging URL pattern?', b:'your-site.webflow.io — use it before publishing to the production domain.'},
+  {f:'Shopify image alt-text location?', b:'Files → click the image → ⋯ → Edit alt text.'},
+  {f:'Recommended hero image size?', b:'~1920 px wide, &lt;200 KB, WebP/JPEG.'},
+  {f:'Best meta description length?', b:'140–160 characters with a clear value prop.'},
+  {f:'OG (social preview) image size?', b:'1200 × 630 px.'},
+  {f:'How to disable all WP plugins via FTP?', b:'Rename wp-content/plugins to plugins_off.'},
+  {f:'Why does Calendly look collapsed?', b:'Min-height is not set — add style="height:700px".'},
+  {f:'When to escalate immediately?', b:'SSL down, hacked content, checkout failing, sudden traffic drop, payment errors.'},
+  {f:'Best free image compressors?', b:'TinyPNG, Squoosh.app, ShortPixel.'},
+];
+
+// =============== BADGES ===============
+const BADGES = [
+  {id:'b1', icon:'🚪', name:'Safe Operator', cond:'Complete Lesson 1', lessonId:'l1'},
+  {id:'b2', icon:'🧭', name:'Anatomy Master', cond:'Complete Lesson 2', lessonId:'l2'},
+  {id:'b3', icon:'📄', name:'Page Builder', cond:'Complete Lesson 3', lessonId:'l3'},
+  {id:'b4', icon:'🖼️', name:'Image Whisperer', cond:'Complete Lesson 4', lessonId:'l4'},
+  {id:'b5', icon:'🧭', name:'Menu Magician', cond:'Complete Lesson 5', lessonId:'l5'},
+  {id:'b6', icon:'✍️', name:'Blog Boss', cond:'Complete Lesson 6', lessonId:'l6'},
+  {id:'b7', icon:'🔌', name:'Embed Engineer', cond:'Complete Lesson 7', lessonId:'l7'},
+  {id:'b8', icon:'📱', name:'Mobile Master', cond:'Complete Lesson 8', lessonId:'l8'},
+  {id:'b9', icon:'🚀', name:'Publisher Pro', cond:'Complete Lesson 9', lessonId:'l9'},
+  {id:'b10', icon:'⏰', name:'Scheduler', cond:'Complete Lesson 10', lessonId:'l10'},
+  {id:'b11', icon:'🔍', name:'SEO Sniper', cond:'Complete Lesson 11', lessonId:'l11'},
+  {id:'b12', icon:'🩺', name:'Bug Doctor', cond:'Complete Lesson 12', lessonId:'l12'},
+  {id:'b13', icon:'🏆', name:'Grand Master', cond:'All 12 lessons complete', special:'all'}
+];
+
+// =============== STATE ===============
+const STORAGE_KEY = 'va-builder-state-v1';
+const state = loadState();
+
+function loadState(){
+  try{ const s = JSON.parse(localStorage.getItem(STORAGE_KEY)); if(s) return s; }catch(e){}
+  return { completed: {}, checks: {}, confidence: 5 };
+}
+function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+// =============== RENDER ===============
+function renderLessons(){
+  const grid = document.getElementById('lessonGrid');
+  grid.innerHTML = '';
+  LESSONS.forEach((L, idx)=>{
+    const prev = idx===0 ? true : !!state.completed[LESSONS[idx-1].id];
+    const done = !!state.completed[L.id];
+    const locked = !prev && !done;
+    const card = document.createElement('div');
+    card.className = 'card lesson-card' + (locked?' locked':'');
+    card.innerHTML = `
+      <span class="status">${done?'✅ Completed':(locked?'🔒 Locked':'▶ Available')}</span>
+      <div class="num">Lesson ${idx+1} of ${LESSONS.length}</div>
+      <h3>${L.title}</h3>
+      <p>${L.description.substring(0,140)}…</p>
+      <div class="meta">
+        <span class="platform-chip chip-wp"><span class="dot"></span>WP</span>
+        <span class="platform-chip chip-wix"><span class="dot"></span>Wix</span>
+        <span class="platform-chip chip-sq"><span class="dot"></span>Sq</span>
+        <span class="platform-chip chip-wf"><span class="dot"></span>WF</span>
+        <span class="platform-chip chip-sh"><span class="dot"></span>Shop</span>
+      </div>
+      <button class="cta" ${locked?'disabled':''}>${done?'Review lesson':'Start lesson'}</button>
+    `;
+    if(!locked) card.querySelector('button').addEventListener('click', ()=>openLesson(idx));
+    grid.appendChild(card);
+  });
+  // Progress bar
+  const total = LESSONS.length;
+  const done = Object.keys(state.completed).filter(k=>state.completed[k]).length;
+  document.getElementById('progressLabel').textContent = `${done} / ${total} lessons`;
+  document.getElementById('progressBar').style.width = `${(done/total)*100}%`;
+}
+
+function openLesson(idx){
+  const L = LESSONS[idx];
+  document.getElementById('modalTitle').textContent = `Lesson ${idx+1}: ${L.title}`;
+  const body = document.getElementById('modalBody');
+  const passed = !!state.completed[L.id];
+  body.innerHTML = `
+    <h4>🎯 Objective</h4><p>${L.objective}</p>
+    <h4>🏁 Goal</h4><p>${L.goal}</p>
+    <h4>📝 Description</h4><p>${L.description}</p>
+    <h4>🚗 Analogy</h4><p>${L.analogy}</p>
+
+    <h4>🪞 Step-by-step on each platform (with 2026 admin mockups)</h4>
+    <div class="tabs" id="platformTabs">
+      ${PLATFORMS.map((p,i)=>`<button class="${i===0?'active':''}" data-tab="${p}"><span class="platform-chip ${CHIPS[p]}"><span class="dot"></span>${p}</span></button>`).join('')}
+    </div>
+    ${PLATFORMS.map((p,i)=>`
+      <div class="tabpane ${i===0?'active':''}" data-pane="${p}">
+        <div class="mock"><div class="mock-label">📸 ${p} editor — Lesson: ${L.title}</div>${mockSVG(p, L.title)}</div>
+        <ol class="steps">${L.perPlatform[p].map(s=>`<li>${s}</li>`).join('')}</ol>
+      </div>
+    `).join('')}
+
+    <h4>⚠️ Common Mistakes</h4>
+    ${L.mistakes.map(m=>`<div class="mistake">${m}</div>`).join('')}
+
+    <h4>🎬 Scenario</h4>
+    <div class="scenario">${L.scenario}</div>
+
+    <div class="quiz" id="quizBox">
+      <h5>🧠 Lesson Quiz — pass to unlock the next lesson</h5>
+      <p style="color:var(--mute);margin:0 0 8px;font-size:13px">You need <b>${L.quiz.length}/${L.quiz.length}</b> correct to pass. You can retry as many times as you want.</p>
+      ${L.quiz.map((q,qi)=>`
+        <div class="q">${qi+1}. ${q.q}</div>
+        <div class="opts" data-q="${qi}">
+          ${q.opts.map((o,oi)=>`<label><input type="radio" name="q${qi}" value="${oi}"/> ${o}</label>`).join('')}
+        </div>
+      `).join('')}
+      <button class="submit" id="submitQuiz">Submit answers</button>
+      <div class="feedback" id="qfeedback"></div>
+    </div>
+
+    <div class="confidence">
+      <h4 style="margin:0 0 8px">📊 Confidence in this lesson</h4>
+      <input type="range" min="1" max="10" value="${state.checks['conf-'+L.id]||5}" id="lessonConf"/>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px"><span>1</span><span class="val" id="lessonConfVal">${state.checks['conf-'+L.id]||5}</span><span>10</span></div>
+    </div>
+  `;
+
+  // Platform tabs
+  body.querySelectorAll('#platformTabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      body.querySelectorAll('#platformTabs button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      body.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('active'));
+      body.querySelector(`.tabpane[data-pane="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Confidence slider
+  const cs = body.querySelector('#lessonConf');
+  cs.addEventListener('input', e=>{
+    body.querySelector('#lessonConfVal').textContent = e.target.value;
+    state.checks['conf-'+L.id] = e.target.value;
+    saveState();
+  });
+
+  // Quiz submit
+  body.querySelector('#submitQuiz').addEventListener('click', ()=>{
+    let correct = 0;
+    L.quiz.forEach((q, qi)=>{
+      const sel = body.querySelector(`.opts[data-q="${qi}"] input:checked`);
+      const opts = body.querySelectorAll(`.opts[data-q="${qi}"] label`);
+      opts.forEach((lbl, oi)=>{
+        lbl.classList.remove('correct','wrong');
+        if(oi === q.a) lbl.classList.add('correct');
+        if(sel && parseInt(sel.value)===oi && oi !== q.a) lbl.classList.add('wrong');
+      });
+      if(sel && parseInt(sel.value)===q.a) correct++;
+    });
+    const fb = body.querySelector('#qfeedback');
+    if(correct === L.quiz.length){
+      fb.innerHTML = `🎉 <b>${correct}/${L.quiz.length}</b> — You passed! Lesson ${idx+1} is now complete. Next lesson unlocked.`;
+      fb.style.color = '#22c55e';
+      state.completed[L.id] = true;
+      saveState();
+      renderLessons();
+      renderBadges();
+    } else {
+      fb.innerHTML = `🤔 <b>${correct}/${L.quiz.length}</b> correct. Review the highlighted answers above and try again.`;
+      fb.style.color = '#f59e0b';
+    }
+  });
+
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
+
+// =============== TROUBLESHOOTING ===============
+function renderTroubleshoot(){
+  const grid = document.getElementById('troubleshootGrid');
+  grid.innerHTML = '';
+  FLOWS.forEach((f, i)=>{
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = `<h3>${i+1}. ${f.symptom}</h3>` +
+      f.steps.map(s=>`<div class="flow-step ${s.t}">${s.text}</div>`).join('');
+    grid.appendChild(c);
+  });
+}
+
+// =============== FLASHCARDS ===============
+function renderFlashcards(){
+  const g = document.getElementById('flashcardsGrid');
+  g.innerHTML='';
+  FLASHCARDS.forEach((c,i)=>{
+    const div = document.createElement('div');
+    div.className='flip';
+    div.innerHTML=`<div class="inner">
+      <div class="face front"><div style="font-size:11px;color:var(--mute);margin-bottom:6px">Card ${i+1}</div><div style="font-weight:700">${c.f}</div></div>
+      <div class="face back"><div style="font-size:11px;color:var(--mute);margin-bottom:6px">Answer</div><div>${c.b}</div></div>
+    </div>`;
+    div.addEventListener('click', ()=>div.classList.toggle('flipped'));
+    g.appendChild(div);
+  });
+}
+
+// =============== BADGES ===============
+function renderBadges(){
+  const g = document.getElementById('badgeGrid');
+  g.innerHTML='';
+  const allDone = LESSONS.every(L=>state.completed[L.id]);
+  BADGES.forEach(b=>{
+    const earned = b.special==='all' ? allDone : !!state.completed[b.lessonId];
+    const div = document.createElement('div');
+    div.className='badge'+(earned?' earned':'');
+    div.innerHTML=`<div class="icon">${b.icon}</div><h4>${b.name}</h4><p>${b.cond}</p>`;
+    g.appendChild(div);
+  });
+}
+
+// =============== CHECKLISTS ===============
+function initChecklists(){
+  document.querySelectorAll('ul.checklist li').forEach(li=>{
+    const id = li.dataset.id;
+    if(state.checks[id]) li.classList.add('done');
+    li.addEventListener('click', ()=>{
+      li.classList.toggle('done');
+      state.checks[id] = li.classList.contains('done');
+      saveState();
+    });
+  });
+}
+
+// =============== COPY ===============
+function copyCode(btn){
+  const pre = btn.parentElement.querySelector('pre.code');
+  navigator.clipboard.writeText(pre.textContent).then(()=>{
+    btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',1500);
+  });
+}
+function copyTemplate(btn){
+  const txt = btn.parentElement.querySelector('p').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',1500);
+  });
+}
+window.copyCode = copyCode;
+window.copyTemplate = copyTemplate;
+
+// =============== NAV =============
+document.querySelectorAll('#navlinks button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#navlinks button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const el = document.getElementById(b.dataset.jump);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// =============== CONFIDENCE ===============
+const slider = document.getElementById('confSlider');
+slider.addEventListener('input', e=>{
+  document.getElementById('confVal').textContent = e.target.value;
+  state.confidence = e.target.value;
+  saveState();
+});
+slider.value = state.confidence;
+document.getElementById('confVal').textContent = state.confidence;
+
+// =============== RESET ===============
+document.getElementById('resetProgress').addEventListener('click', ()=>{
+  if(confirm('Reset all progress? Your lesson completions, quiz wins, checklists, and confidence rating will be cleared.')){
+    localStorage.removeItem(STORAGE_KEY);
+    Object.keys(state).forEach(k=>delete state[k]);
+    Object.assign(state, { completed:{}, checks:{}, confidence:5 });
+    renderLessons(); renderBadges(); initChecklists();
+    document.querySelectorAll('ul.checklist li').forEach(li=>li.classList.remove('done'));
+    slider.value = 5; document.getElementById('confVal').textContent = 5;
+  }
+});
+
+// =============== INIT ===============
+renderLessons();
+renderTroubleshoot();
+renderFlashcards();
+renderBadges();
+initChecklists();
+</script>
+</body>
+</html>
